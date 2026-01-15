@@ -1,0 +1,8 @@
+#!/home/naveed/pr/docker/day2/flask/day-42-docker-TWO-TIER-APP-internship-as-a-devops-engineer-/flask/bin/python3
+# -*- coding: utf-8 -*-
+import re
+import sys
+from dotenv.__main__ import cli
+if __name__ == '__main__':
+    sys.argv[0] = re.sub(r'(-script\.pyw|\.exe)?$', '', sys.argv[0])
+    sys.exit(cli())

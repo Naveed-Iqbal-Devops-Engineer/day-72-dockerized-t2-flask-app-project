@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # Service 1: Database (MySQL)
+  db-container:
+    image: mysql:8.0
+    container_name: db-container
+    restart: always
+    environment:
+      MYSQL_DATABASE: flaskapp2
+      MYSQL_ROOT_PASSWORD: "3"
+    networks:
+      - two-tier
+    volumes:
+      - shahg:/var/lib/mysql  # Aapka manga hua volume name
+
+  # Service 2: Flask Web App
+  flask-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flask-app
+    restart: on-failure
+    ports:
+      - "3000:3000"
+    environment:
+      MYSQL_HOST: db-container
+      MYSQL_USER: root
+      MYSQL_PASSWORD: "3"
+      MYSQL_DB: flaskapp2
+    depends_on:
+      - db-container
+    networks:
+      - two-tier
+
+# Volume create karna jiska naam 'shahg' ho
+volumes:
+  shahg:
+    name: shahg
+
+# Network define karna
+networks:
+  two-tier:
+    driver: bridge
